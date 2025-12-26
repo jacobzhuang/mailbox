@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Live Weight</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+    }
+    h1 {
+      font-size: 60px;
+    }
+  </style>
+</head>
+<body>
+
+<h1 id="weight">-- g</h1>
+
+<script>
+async function updateWeight() {
+  try {
+    const res = await fetch("http://192.168.2.39:3000/weight");
+    const data = await res.json();
+    document.getElementById("weight").innerText =
+      data.weight.toFixed(1) + " g";
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+setInterval(updateWeight, 500);
+updateWeight();
+</script>
+
+</body>
+</html>
